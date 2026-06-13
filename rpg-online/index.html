@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPG Mesa Online</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section id="loginView" class="auth-view">
+        <div class="brand-panel">
+          <div class="sigil">R</div>
+          <p class="eyebrow">Sistema de RPG de Mesa Online</p>
+          <h1>Gerencie salas, jogadores, loja, missões e eventos em um só lugar.</h1>
+          <p class="lead">Um painel jogável para mestres e jogadores, com economia, ranking, clãs, lore, recompensas e competições.</p>
+          <div class="hero-board" aria-hidden="true">
+            <div class="map-card active">
+              <span>Mapa</span>
+              <strong>Vale de Auralis</strong>
+            </div>
+            <div class="map-card">
+              <span>Evento</span>
+              <strong>Mega Bau</strong>
+            </div>
+            <div class="map-card">
+              <span>Ranking</span>
+              <strong>Top 10</strong>
+            </div>
+          </div>
+        </div>
+
+        <form id="loginForm" class="login-panel">
+          <h2>Entrar</h2>
+          <p>Use o acesso Google para chegar ao lobby.</p>
+          <button class="google-button" type="submit">
+            <span class="google-mark">G</span>
+            Entrar com Google
+          </button>
+          <label>
+            Nome exibido
+            <input id="displayName" value="Host Auralis" maxlength="28" />
+          </label>
+          <label class="toggle-row">
+            <input id="hostToggle" type="checkbox" checked />
+            Entrar como Host
+          </label>
+        </form>
+      </section>
+
+      <section id="lobbyView" class="lobby-view hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Lobby</p>
+            <h1>Salas de campanha</h1>
+          </div>
+          <div class="user-pill">
+            <span id="userAvatar">H</span>
+            <div>
+              <strong id="userName">Host Auralis</strong>
+              <small id="userRole">Host</small>
+            </div>
+          </div>
+        </header>
+
+        <main class="lobby-grid">
+          <section class="action-panel">
+            <button id="createRoomBtn" class="primary-action" type="button">Criar Sala</button>
+            <div class="join-box">
+              <label for="roomCode">Entrar por Código</label>
+              <div class="join-row">
+                <input id="roomCode" placeholder="Ex: AUR-204" />
+                <button id="joinRoomBtn" type="button">Entrar</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="room-list">
+            <div class="section-title">
+              <h2>Salas Privadas</h2>
+              <span>2 ativas</span>
+            </div>
+            <div id="privateRooms" class="room-cards"></div>
+          </section>
+
+          <section class="room-list wide">
+            <div class="section-title">
+              <h2>Salas Globais</h2>
+              <span>Comunidade</span>
+            </div>
+            <div id="globalRooms" class="room-cards horizontal"></div>
+          </section>
+        </main>
+      </section>
+
+      <section id="roomView" class="room-view hidden">
+        <aside class="sidebar">
+          <button id="backToLobby" class="ghost-button" type="button">Voltar</button>
+          <div class="room-cover">
+            <div class="cover-art"></div>
+            <strong id="roomTitle">Auralis Online</strong>
+            <span id="roomMeta">Código AUR-204</span>
+          </div>
+          <nav id="mainTabs" class="tab-nav" aria-label="Abas da sala"></nav>
+        </aside>
+
+        <main class="workspace">
+          <header class="room-header">
+            <div>
+              <p class="eyebrow" id="activeContext">Sala</p>
+              <h1 id="activeTitle">Jogadores</h1>
+            </div>
+            <div class="currency-strip">
+              <span>Ouro <strong id="goldValue">1250</strong></span>
+              <span>Cristal <strong id="crystalValue">42</strong></span>
+              <span>Chave <strong id="keyValue">3</strong></span>
+              <span>Mega <strong id="megaKeyValue">1</strong></span>
+              <span>PA <strong id="paValue">5</strong></span>
+            </div>
+          </header>
+          <div id="content"></div>
+        </main>
+      </section>
+    </div>
+
+    <template id="roomCardTemplate">
+      <article class="room-card">
+        <div class="room-card-art"></div>
+        <div>
+          <h3></h3>
+          <p></p>
+        </div>
+        <button type="button">Entrar</button>
+      </article>
+    </template>
+
+    <div id="modalRoot" class="modal-root hidden" role="dialog" aria-modal="true">
+      <div class="modal-surface">
+        <div class="modal-head">
+          <h2 id="modalTitle">Ação</h2>
+          <button class="ghost-button" data-action="close-modal" type="button">Fechar</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
